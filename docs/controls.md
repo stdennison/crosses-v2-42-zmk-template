@@ -4,17 +4,24 @@ Thumb positions, in keymap order:
 
 | Position | Tap | Hold |
 | --- | --- | --- |
-| 36, left | Space | Function; right trackball scrolls |
+| 36, left | Space | Function; left trackball scrolls |
 | 37, left | Backspace | Numbers |
 | 38, left | Delete | Media |
 | 39, right | Enter | Media |
 | 40, right | Space | Shift |
-| 41, right | Escape | Numpad; left trackball scrolls |
+| 41, right | Escape | Numpad; right trackball scrolls |
 
 The existing thumb bindings and tap/hold settings are unchanged. Function and
-Numpad keep their key assignments; each now enables the opposite hand's ball
-for scrolling. Vertical scroll is reversed relative to that ball's cursor
-orientation. Both scroll overrides use a `1/16` scaler and 16 ms rate limit.
+Numpad keep their key assignments; each enables its own hand's ball for scrolling. Vertical scroll is reversed relative to that ball's cursor
+orientation. Both scroll overrides use an X/Y scaler of `1/4` before mapping to wheel events,
+then a wheel scaler of `1/16`, for effective `1/64` sensitivity and a 16 ms rate
+limit. This gives one quarter of the previous scroll output. Fractional motion
+is retained, so slow movements accumulate instead of being discarded.
+
+Auto Shift is disabled on Base and Numbers. Those keys use ordinary key presses;
+uppercase and shifted symbols require explicit Shift. The custom Auto Shift
+macros have been removed. Thumb tap/hold behavior, including Space/Shift,
+retains its previous timing.
 
 ## Media
 
@@ -78,12 +85,14 @@ in a 50 ms combo window on Base, which can briefly defer their normal actions.
 
 1. Confirm the left, right, and settings-reset CI builds pass before flashing
    the regular firmware artifacts to the matching halves.
-2. Check all six thumb taps and holds, especially rapid Backspace and Space,
+2. Check that holding a letter/number no longer automatically shifts it, and
+   that explicit Shift still works. Check all six thumb taps and holds, especially
+   rapid Backspace and Space,
    Space/Delete overlaps, Enter/Escape overlaps, and the existing Undo combo.
 3. On Media, exercise every formerly dangerous position: none should select a
    profile, clear pairing, reset, or enter bootloader. Check both click/Alt groups.
-4. Hold Function and move each ball: only the right ball should scroll. Hold
-   Numpad and repeat: only the left ball should scroll. Check vertical direction,
+4. Hold left Space/Function and move each ball: only the left ball should scroll.
+   Hold right Escape/Numpad and repeat: only the right ball should scroll. Check vertical direction,
    horizontal direction, sensitivity, and return to cursor movement on release.
 5. Try each maintenance chord briefly: no command or thumb tap should occur.
    Hold for 500 ms, select a profile, release either thumb, and verify exit.

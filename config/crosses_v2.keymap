@@ -293,39 +293,6 @@
 //                                           │   36    │  37     │  38      ││  39     │  40     │  41     │
 //                                           └─────────┴─────────┴──────────┘└─────────┴─────────┴─────────┘
     macros {
-        shifted: macro_shifted_kp {
-            #binding-cells = <1>;
-            label = "MACRO_SHIFTED_KP";
-            compatible = "zmk,behavior-macro-one-param";
-            bindings =
-                <&macro_press &kp LSHFT>,
-                <&macro_param_1to1 &macro_tap &kp MACRO_PLACEHOLDER>,
-                <&macro_release &kp LSHFT>;
-        };
-
-        as_ht: autoshift_hold_tap {
-            compatible = "zmk,behavior-hold-tap";
-            label = "AUTOSHIFT_HOLD_TAP";
-            #binding-cells = <2>;
-            tapping-term-ms = <175>;
-            flavor = "tap-preferred";
-            bindings = <&shifted>, <&kp>;
-        };
-        as: autoshift {
-            compatible = "zmk,behavior-macro-one-param";
-            #binding-cells = <1>;
-            label = "AUTOSHIFT_KP";
-            bindings =
-                <&macro_press>,
-                <&macro_param_1to1>,
-                <&macro_param_1to2>,
-                <&as_ht MACRO_PLACEHOLDER MACRO_PLACEHOLDER>,
-                <&macro_pause_for_release>,
-                <&macro_release>,
-                <&macro_param_1to1>,
-                <&macro_param_1to2>,
-                <&as_ht MACRO_PLACEHOLDER MACRO_PLACEHOLDER>;
-        };
         capture_region: capture_region {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -376,9 +343,9 @@
 // go of a layer-hold thumb key while still holding L-CLICK, and separately
 // hold LALT with another finger for option-drag selection in terminals.
             bindings = <
-&mkp LCLK  &as Q      &as W    &as E      &as R      &as T          &as Y      &as U          &as I        &as O     &as P          &mkp RCLK
-&as ESC    &as A      &as S    &as D      &as F      &as G          &as H      &as J          &as K        &as L     &as SEMICOLON  &kp LALT
-&kp LSHFT  &as Z      &as X    &as C      &as V      &as B          &as N      &as M          &as COMMA    &as DOT   &as SLASH      &kp RSHFT
+&mkp LCLK  &kp Q      &kp W    &kp E      &kp R      &kp T          &kp Y      &kp U          &kp I        &kp O     &kp P          &mkp RCLK
+&kp ESC    &kp A      &kp S    &kp D      &kp F      &kp G          &kp H      &kp J          &kp K        &kp L     &kp SEMICOLON  &kp LALT
+&kp LSHFT  &kp Z      &kp X    &kp C      &kp V      &kp B          &kp N      &kp M          &kp COMMA    &kp DOT   &kp SLASH      &kp RSHFT
                             &lt 3 SPACE &lt 1 BSPC &lt 2 DEL        &lt 2 RET  &mt LSHFT SPACE   &lt 4 ESC
             >;
         };
@@ -395,8 +362,8 @@
 //                                           │  trans  │  trans  │  trans   ││  trans  │  trans  │  trans  │
 //                                           └─────────┴─────────┴──────────┘└─────────┴─────────┴─────────┘
             bindings = <
-&trans   &as N1     &as N2     &as N3     &as N4      &as N5         &as N6      &as N7      &as N8      &as N9      &as N0    &trans
-&kp TAB  &as GRAVE  &as MINUS  &as EQUAL  &as BSLH    &as SQT        &kp LEFT    &kp DOWN    &kp UP      &kp RIGHT   &kp PG_UP &trans
+&trans   &kp N1     &kp N2     &kp N3     &kp N4      &kp N5         &kp N6      &kp N7      &kp N8      &kp N9      &kp N0    &trans
+&kp TAB  &kp GRAVE  &kp MINUS  &kp EQUAL  &kp BSLH    &kp SQT        &kp LEFT    &kp DOWN    &kp UP      &kp RIGHT   &kp PG_UP &trans
 &trans   &kp LBKT   &kp RBKT   &kp LBRC   &kp RBRC    &kp RET        &kp HOME    &kp PG_DN   &kp PG_UP   &kp END     &kp PG_DN &trans
                                 &trans     &trans      &trans         &trans      &trans      &trans
             >;
@@ -426,7 +393,7 @@
         function_layer {
             display-name = "Function";
 //   (ported from corne4-sys.vil layer 4: mission-control space switching + media transport + mac shortcuts)
-//   Hold with left thumb Space: the RIGHT trackball scrolls; see &trackball_central_listener below.
+//   Hold with left thumb Space: the LEFT trackball scrolls; see &trackball_peripheral_listener below.
 //   ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐                     ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐
 //   │  trans  │ ⌥⌘ SPC1 │ ⌥⌘ SPC2 │ ⌥⌘ SPC3 │ ⌥⌘ SPC4 │ ⌥⌘ SPC5 │                     │ ⌥⌘ SPC6 │ ⌥⌘ SPC7 │ ⌥⌘ SPC8 │ ⌥⌘ SPC9 │ ⌥⌘ SPC0 │  trans  │
 //   ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤                     ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
@@ -446,7 +413,7 @@
 
         numpad_layer {
             display-name = "Numpad";
-//   Hold with right thumb Escape: the LEFT trackball scrolls; see &trackball_peripheral_listener below.
+//   Hold with right thumb Escape: the RIGHT trackball scrolls; see &trackball_central_listener below.
 //   (ported from corne4-sys.vil layer 5)
 //   ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐                     ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐
 //   │  trans  │  trans  │  trans  │  trans  │  trans  │  trans  │                     │  trans  │    7    │    8    │    9    │  trans  │  trans  │
@@ -508,29 +475,34 @@
     };
 };
 
-// ---- Left trackball: scroll while NUMPAD is held by the right thumb ----
+// ---- Left trackball: scroll while FUNCTION is held by the left thumb ----
 // Apply on the central, which knows the active layers, after split transport.
-// Reverse vertical scrolling and retain the 1/16 scaler and 16 ms rate limit.
+// Reverse vertical scrolling. Scale X/Y by 1/4, then wheel events by 1/16:
+// effective 1/64 sensitivity, one quarter of the previous scroll output.
+// Separate scaler stages preserve fractions while keeping each divisor <= 16.
 &trackball_peripheral_listener {
     scroll_layer {
-        layers = <NUMPAD>;
+        layers = <FUNCTION>;
         input-processors
             = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>
+            , <&zip_xy_scaler 1 4>
             , <&zip_xy_to_scroll_mapper>
             , <&zip_scroll_scaler 1 16>
             , <&zip_report_rate_limit 16>;
     };
 };
 
-// ---- Right trackball: scroll while FUNCTION is held by the left thumb ----
+// ---- Right trackball: scroll while NUMPAD is held by the right thumb ----
 // The right sensor's cursor orientation inverts X+Y. To reverse vertical
 // scroll relative to cursor motion, cancel that Y flip and retain the X flip.
-// This override replaces the normal cursor pipeline while FUNCTION is active.
+// This override replaces the cursor pipeline while NUMPAD is active.
+// The two scaler stages give the same effective 1/64 sensitivity as the left ball.
 &trackball_central_listener {
     scroll_layer {
-        layers = <FUNCTION>;
+        layers = <NUMPAD>;
         input-processors
             = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT)>
+            , <&zip_xy_scaler 1 4>
             , <&zip_xy_to_scroll_mapper>
             , <&zip_scroll_scaler 1 16>
             , <&zip_report_rate_limit 16>;

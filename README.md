@@ -10,10 +10,17 @@ for the maintenance layout, thumb positions, and scroll controls.
 
 ### Trackball scroll
 
-Hold Function (layer 3, left thumb Space) to scroll with the **right** trackball.
-Hold Numpad (layer 4, right thumb Escape) to scroll with the **left** trackball.
-Both use reversed vertical scrolling and a `1/16` scaler. Media does not enable
+Hold Function (layer 3, left thumb Space, position 36) to scroll with the **left** trackball.
+Hold Numpad (layer 4, right thumb Escape, position 41) to scroll with the **right** trackball.
+Both support same-hand scrolling with reversed vertical direction and effective
+`1/64` sensitivity: one quarter of the previous scroll output. Media does not enable
 scrolling and keeps its left/right clicks and Alt keys.
+
+### Typing
+
+Auto Shift is disabled. Letters, numbers, and punctuation use ordinary key
+presses; hold Shift explicitly for uppercase or shifted symbols. Space/Shift
+and the existing thumb layer-tap behavior keep their previous timing.
 
 ### Maintenance
 
