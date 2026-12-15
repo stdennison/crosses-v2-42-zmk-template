@@ -4,16 +4,19 @@ Thumb positions, in keymap order:
 
 | Position | Tap | Hold |
 | --- | --- | --- |
-| 36, left | Space | Function; left trackball scrolls |
+| 36, left | Space | Function; both trackballs scroll |
 | 37, left | Backspace | Numbers |
 | 38, left | Delete | Media |
 | 39, right | Enter | Media |
 | 40, right | Space | Shift |
-| 41, right | Escape | Numpad; right trackball scrolls |
+| 41, right | Escape | Numpad; both trackballs scroll |
 
 The existing thumb bindings and tap/hold settings are unchanged. Function and
-Numpad keep their key assignments; each enables its own hand's ball for scrolling. Vertical scroll is reversed relative to that ball's cursor
-orientation. Both scroll overrides use an X/Y scaler of `1/4` before mapping to wheel events,
+Numpad keep their key assignments. Holding either top thumb key enables scrolling
+on both trackballs, for same-hand or opposite-hand use. Function and Numpad are
+the fourth and fifth layers (ZMK indices 3 and 4). Releasing the last active
+scroll-layer hold restores ordinary cursor processing. Vertical scroll is
+reversed relative to each ball's cursor orientation. Both scroll overrides use an X/Y scaler of `1/4` before mapping to wheel events,
 then a wheel scaler of `1/16`, for effective `1/64` sensitivity and a 16 ms rate
 limit. This gives one quarter of the previous scroll output. Fractional motion
 is retained, so slow movements accumulate instead of being discarded.
@@ -26,7 +29,7 @@ retains its previous timing.
 ## Media
 
 Holding Delete or Enter enables Media without enabling scrolling. An independently
-held Function or Numpad layer still enables its associated scroll override.
+held Function or Numpad layer still enables scrolling on both balls.
 
 ```text
                    LEFT                                 RIGHT
@@ -91,9 +94,11 @@ in a 50 ms combo window on Base, which can briefly defer their normal actions.
    Space/Delete overlaps, Enter/Escape overlaps, and the existing Undo combo.
 3. On Media, exercise every formerly dangerous position: none should select a
    profile, clear pairing, reset, or enter bootloader. Check both click/Alt groups.
-4. Hold left Space/Function and move each ball: only the left ball should scroll.
-   Hold right Escape/Numpad and repeat: only the right ball should scroll. Check vertical direction,
-   horizontal direction, sensitivity, and return to cursor movement on release.
+4. Hold left Space/Function and move each ball: both should scroll. Hold right
+   Escape/Numpad and repeat: both should scroll. Test same-hand and opposite-hand
+   use, vertical/horizontal direction, sensitivity, and return to cursor movement
+   on release. Hold both thumb layers, release one, and confirm scrolling stays
+   enabled until the other is released.
 5. Try each maintenance chord briefly: no command or thumb tap should occur.
    Hold for 500 ms, select a profile, release either thumb, and verify exit.
    Repeat with the other release order and the other half's entry chord.

@@ -393,7 +393,7 @@
         function_layer {
             display-name = "Function";
 //   (ported from corne4-sys.vil layer 4: mission-control space switching + media transport + mac shortcuts)
-//   Hold with left thumb Space: the LEFT trackball scrolls; see &trackball_peripheral_listener below.
+//   Hold with left thumb Space: BOTH trackballs scroll; see the listener overrides below.
 //   ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐                     ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐
 //   │  trans  │ ⌥⌘ SPC1 │ ⌥⌘ SPC2 │ ⌥⌘ SPC3 │ ⌥⌘ SPC4 │ ⌥⌘ SPC5 │                     │ ⌥⌘ SPC6 │ ⌥⌘ SPC7 │ ⌥⌘ SPC8 │ ⌥⌘ SPC9 │ ⌥⌘ SPC0 │  trans  │
 //   ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤                     ├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
@@ -413,7 +413,7 @@
 
         numpad_layer {
             display-name = "Numpad";
-//   Hold with right thumb Escape: the RIGHT trackball scrolls; see &trackball_central_listener below.
+//   Hold with right thumb Escape: BOTH trackballs scroll; see the listener overrides below.
 //   (ported from corne4-sys.vil layer 5)
 //   ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐                     ┌─────────┬─────────┬─────────┬─────────┬─────────┬─────────┐
 //   │  trans  │  trans  │  trans  │  trans  │  trans  │  trans  │                     │  trans  │    7    │    8    │    9    │  trans  │  trans  │
@@ -475,14 +475,14 @@
     };
 };
 
-// ---- Left trackball: scroll while FUNCTION is held by the left thumb ----
+// ---- Left trackball: scroll while either top thumb layer is held ----
 // Apply on the central, which knows the active layers, after split transport.
 // Reverse vertical scrolling. Scale X/Y by 1/4, then wheel events by 1/16:
 // effective 1/64 sensitivity, one quarter of the previous scroll output.
 // Separate scaler stages preserve fractions while keeping each divisor <= 16.
 &trackball_peripheral_listener {
     scroll_layer {
-        layers = <FUNCTION>;
+        layers = <FUNCTION NUMPAD>;
         input-processors
             = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>
             , <&zip_xy_scaler 1 4>
@@ -492,14 +492,14 @@
     };
 };
 
-// ---- Right trackball: scroll while NUMPAD is held by the right thumb ----
+// ---- Right trackball: scroll while either top thumb layer is held ----
 // The right sensor's cursor orientation inverts X+Y. To reverse vertical
 // scroll relative to cursor motion, cancel that Y flip and retain the X flip.
-// This override replaces the cursor pipeline while NUMPAD is active.
+// This override replaces the cursor pipeline while FUNCTION or NUMPAD is active.
 // The two scaler stages give the same effective 1/64 sensitivity as the left ball.
 &trackball_central_listener {
     scroll_layer {
-        layers = <NUMPAD>;
+        layers = <FUNCTION NUMPAD>;
         input-processors
             = <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT)>
             , <&zip_xy_scaler 1 4>

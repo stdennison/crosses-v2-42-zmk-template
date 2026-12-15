@@ -10,11 +10,14 @@ for the maintenance layout, thumb positions, and scroll controls.
 
 ### Trackball scroll
 
-Hold Function (layer 3, left thumb Space, position 36) to scroll with the **left** trackball.
-Hold Numpad (layer 4, right thumb Escape, position 41) to scroll with the **right** trackball.
-Both support same-hand scrolling with reversed vertical direction and effective
-`1/64` sensitivity: one quarter of the previous scroll output. Media does not enable
-scrolling and keeps its left/right clicks and Alt keys.
+Hold either top thumb key—left Space / Function (position 36) or right Escape /
+Numpad (position 41)—to scroll with **either trackball**. This supports both
+same-hand and opposite-hand scrolling. These are the fourth and fifth layers,
+numbered 3 and 4 in ZMK.
+
+Both balls retain reversed vertical direction and effective `1/64` sensitivity:
+one quarter of the former `1/16` scroll output. Media does not enable scrolling
+and keeps its left/right clicks and Alt keys.
 
 ### Typing
 
